@@ -12,7 +12,7 @@ WaveEdit itself isn't open source, so its code isn't here.
 |---|---|
 | Portable (1.0) | Everything below except mp3gain, mpg123 and the Split Vocals parts |
 | 1.5, 1.7, 1.7.2 and 1.8 | Everything below except the Split Vocals parts |
-| 1.9 | Everything below |
+| 1.9 and 1.9.1 | Everything below |
 
 The Split Vocals parts are uv, Demucs, Dora and the ANTLR runtime.
 
