@@ -1,8 +1,8 @@
 # Source code for the free software included with WaveEdit
 
-WaveEdit for Mac comes with the free, separate programs **ffmpeg** and **mp3gain**, and the libraries they use, including **Rubber Band**. This page has their complete source code, their licenses and notes on how they were built.
+WaveEdit for Mac comes with the free, separate programs **ffmpeg**, **mp3gain** and **uv**, and the libraries they use, including **Rubber Band**. This page has their complete source code, their licenses and notes on how they were built.
 
-**To get everything at once:** choose **Code**, then **Download ZIP** (about 165 MB). You can also download single files below.
+**To get everything at once:** choose **Code**, then **Download ZIP** (about 180 MB). You can also download single files below.
 
 WaveEdit itself isn't open source, so its code isn't here.
 
@@ -10,8 +10,11 @@ WaveEdit itself isn't open source, so its code isn't here.
 
 | WaveEdit | Included software |
 |---|---|
-| Portable (1.0) | Everything below except mp3gain and mpg123 |
-| 1.5, 1.7, 1.7.2 and 1.8 | Everything below |
+| Portable (1.0) | Everything below except mp3gain, mpg123 and the Split Vocals parts |
+| 1.5, 1.7, 1.7.2 and 1.8 | Everything below except the Split Vocals parts |
+| 1.9 | Everything below |
+
+The Split Vocals parts are uv, Demucs, Dora and the ANTLR runtime.
 
 The source code will stay available here for at least three years after the last WaveEdit version that uses it.
 
@@ -58,6 +61,10 @@ The source code will stay available here for at least three years after the last
 | PCRE2 | 10.49 | [BSD 3-Clause](licenses/PCRE2%2010.49.txt) | [pcre2-10.49.tar.bz2](sources/pcre2-10.49.tar.bz2) | Used by GLib |
 | Snappy | 1.3.1 | [BSD 3-Clause](licenses/Snappy%201.3.1.txt) | [snappy-1.3.1.tar.gz](sources/snappy-1.3.1.tar.gz) | Compression |
 | SVT-AV1 | 4.3.0 | [BSD 3-Clause Clear](licenses/SVT-AV1%204.3.0.txt) | [SVT-AV1-v4.3.0.tar.bz2](sources/SVT-AV1-v4.3.0.tar.bz2) | Video, part of ffmpeg |
+| uv | 0.14.0 | [MIT or Apache 2.0 (your choice)](licenses/uv%200.14.0.txt) | [uv-0.14.0.tar.gz](sources/uv-0.14.0.tar.gz) | Sets up Split Vocals |
+| Demucs | 4.0.1 | [MIT](licenses/Demucs%204.0.1.txt) | [demucs-4.0.1.tar.gz](sources/demucs-4.0.1.tar.gz) | Split Vocals (the program, not its model) |
+| Dora | 0.1.12 | [MIT](licenses/Dora%200.1.12.txt) | [dora_search-0.1.12.tar.gz](sources/dora_search-0.1.12.tar.gz) | Used by Demucs |
+| ANTLR runtime | 4.9.3 | [BSD 3-Clause](licenses/ANTLR%20runtime%204.9.3.txt) | [antlr4-python3-runtime-4.9.3.tar.gz](sources/antlr4-python3-runtime-4.9.3.tar.gz) | Used by Demucs |
 | XZ Utils (liblzma) | 5.8.4 | [0BSD](licenses/XZ%20Utils%205.8.4.txt) | [xz-5.8.4.tar.gz](sources/xz-5.8.4.tar.gz) | Compression |
 
 ## Building it yourself

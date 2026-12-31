@@ -45,7 +45,7 @@ Some versions of that recipe include a fix for the OpenAPV library. This build d
 
 ## Everything else
 
-mp3gain and the libraries are Homebrew's own ready-made builds. The exact recipe for each is in [`build-recipes`](build-recipes). The recipes are Homebrew's work, under the [BSD 2-Clause license](build-recipes/LICENSE.txt).
+mp3gain and the libraries ffmpeg uses are Homebrew's own ready-made builds. The exact recipe for each is in [`build-recipes`](build-recipes). The recipes are Homebrew's work, under the [BSD 2-Clause license](build-recipes/LICENSE.txt).
 
 Four libraries were patched before building:
 
@@ -56,8 +56,16 @@ Four libraries were patched before building:
 | libvpx | At the end of `build-recipes/libvpx.rb` |
 | Snappy | At the end of `build-recipes/snappy.rb` |
 
+## Split Vocals tools
+
+uv is the ready-made Apple Silicon version from [its authors](https://github.com/astral-sh/uv/releases/tag/0.14.0), unchanged. `sources/uv-0.14.0.tar.gz` is its source code, and `Cargo.lock` inside it lists the libraries built into it. Each library's source code is on [crates.io](https://crates.io).
+
+Demucs, Dora and the ANTLR runtime were packed from the unchanged files in `sources` with `uv build --wheel`.
+
+The other software Split Vocals uses, and the models, are not part of WaveEdit. WaveEdit downloads them from the places that publish them.
+
 ## Changes made for bundling
 
-The programs' own code was not changed. The library locations stored inside each file were rewritten with Apple's `install_name_tool` so that the files find each other inside the app, and the files were signed again with `codesign --sign -`.
+The programs' own code was not changed. For ffmpeg, mp3gain and their libraries, the library locations stored inside each file were rewritten with Apple's `install_name_tool` so that the files find each other inside the app, and the files were signed again with `codesign --sign -`.
 
 To use your own build of any library, replace the file with the same name in `WaveEdit.app/Contents/Resources/ffmpeg-bin`, then run `codesign --force --sign - ` on that file and on the app.
